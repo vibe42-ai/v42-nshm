@@ -22,7 +22,7 @@ Add the dependency to `nsh.json`:
   "dependencies": {
     "v42-nshm": {
       "github": "vibe42-ai/v42-nshm",
-      "tag": "v0.1.0",
+      "tag": "v0.1.1",
       "features": ["reduce-transparency"]
     }
   }
