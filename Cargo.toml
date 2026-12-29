@@ -13,6 +13,9 @@ keywords = ["nsh", "nshm"]
 # One Cargo feature per module, off by default so apps only link what they use.
 [features]
 default = []
+# Small text on Windows with its letters on whole pixels, as Core Text draws it.
+# Needs an nsh-core with `Registry::fit_glyphs_with`.
+pixel-fit = []
 # `ReduceTransparency`: live OS/browser Reduce Transparency accessibility setting
 # (macOS, iOS, Windows, Web; false on Linux and Android).
 reduce-transparency = [

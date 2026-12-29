@@ -8,6 +8,7 @@ Each module is gated behind an opt-in Cargo feature (`default = []`) so apps onl
 
 | Feature | Rust | TypeScript (`"v42-nshm"`) | Platforms |
 | --- | --- | --- | --- |
+| `pixel-fit` | `v42_nshm::pixel_fit` | none: turning the feature on is enough | Windows (macOS and iOS already draw text this way; no effect elsewhere) |
 | `reduce-transparency` | `v42_nshm::reduce_transparency` | `ReduceTransparency` | macOS, iOS, Windows, Web (`false` on Linux / Android) |
 
 ## Usage
@@ -58,6 +59,12 @@ let _sub = v42_nshm::reduce_transparency::watch(|enabled| {
     // reacts live when the OS/browser accessibility setting changes
 });
 ```
+
+## Pixel fit (`pixel-fit`)
+
+At 100% and 125% scaling, the tops of small letters fall between two rows of pixels and grayscale text on Windows looks soft. With this feature the text of the whole app, up to 18 pixels, ends on whole pixels as Core Text draws it on macOS: lowercase letters first, capitals where they are close, strokes as thick as before, widths and line breaks unchanged. Chinese, Japanese and Korean fonts keep their shapes. Text drawn with `fontSmoothing: "subpixel-antialiased"` follows ClearType instead.
+
+It needs an `nsh-core` with `Registry::fit_glyphs_with`.
 
 ## Platform details (`reduce-transparency`)
 
