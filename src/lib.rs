@@ -12,8 +12,6 @@ use nsh_core::prelude::*;
 #[native_module("v42-nshm")]
 fn native(registry: &mut Registry) {
     #[cfg(feature = "reduce-transparency")]
-    registry
-        .module::<reduce_transparency::ReduceTransparency>()
-        .provides("v42-reduce-transparency");
+    registry.module::<reduce_transparency::ReduceTransparency>();
     let _ = registry;
 }
